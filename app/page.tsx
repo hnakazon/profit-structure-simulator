@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 
 type Scenario = {
   label: string;
@@ -317,9 +318,12 @@ export default function Home() {
           <h1>収益構造シミュレーター</h1>
           <p className="lead">WTP・価格・コスト・数量を動かして、価値が利益に変わる条件を確かめる。</p>
         </div>
-        <button className="copy-button" type="button" onClick={copyResults} aria-live="polite">
-          {copyState}
-        </button>
+        <div className="hero-actions">
+          <Link className="canvas-link" href="/strategy-analysis-canvas">戦略分析キャンバス →</Link>
+          <button className="copy-button" type="button" onClick={copyResults} aria-live="polite">
+            {copyState}
+          </button>
+        </div>
       </header>
 
       <section className="scenario-strip" aria-labelledby="scenario-title">

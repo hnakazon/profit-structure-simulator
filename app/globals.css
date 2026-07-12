@@ -128,6 +128,25 @@ h3 {
   transition: background 160ms ease, color 160ms ease;
 }
 
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+}
+
+.canvas-link {
+  color: var(--red);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.canvas-link:hover {
+  color: var(--red-dark);
+}
+
 .copy-button:hover {
   background: var(--ink);
   color: var(--surface);
@@ -585,6 +604,10 @@ input[type="range"] {
   }
 
   .copy-button {
+    width: 100%;
+  }
+
+  .hero-actions {
     width: 100%;
   }
 

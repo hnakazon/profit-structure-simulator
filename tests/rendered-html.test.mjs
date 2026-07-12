@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
+async function render(pathname = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", { headers: { accept: "text/html" } }),
+    new Request(`http://localhost${pathname}`, { headers: { accept: "text/html" } }),
     { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
     { waitUntil() {}, passThroughOnException() {} },
   );
@@ -29,6 +29,25 @@ test("server-renders the profit structure simulator", async () => {
   assert.match(html, /対応する習熟率（コスト残存率）：(?:<!-- -->)?80(?:<!-- -->)?%/);
   assert.match(html, /このシミュレーターの前提と限界/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
+});
+
+test("server-renders the strategy analysis canvas", async () => {
+  const response = await render("/strategy-analysis-canvas");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>戦略分析キャンバス｜経営戦略論<\/title>/i);
+  assert.match(html, /分析の主語と境界を固定する/);
+  assert.match(html, /分析コーチ/);
+  assert.match(html, /この端末に自動保存|下書きを確認中/);
+});
+
+test("canvas keeps evidence, VRIO, and local drafts explicit", async () => {
+  const page = await readFile(new URL("../app/strategy-analysis-canvas/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /window\.localStorage\.setItem/);
+  assert.match(page, /classifyVrio/);
+  assert.match(page, /ファイブフォースでは企業全体ではなく/);
+  assert.match(page, /主張と根拠資料を結びつける/);
+  assert.doesNotMatch(page, /fiveForcesScore|総合点|偏差値/);
 });
 
 test("keeps the simulator accessible and removes starter assets", async () => {
