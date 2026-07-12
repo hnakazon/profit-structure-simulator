@@ -25,6 +25,8 @@ test("server-renders the profit structure simulator", async () => {
   assert.match(html, /WTP（支払意思額）/);
   assert.match(html, /損益分岐点/);
   assert.match(html, /経験曲線/);
+  assert.match(html, /2倍ごとのコスト低下率/);
+  assert.match(html, /対応する習熟率（コスト残存率）：(?:<!-- -->)?80(?:<!-- -->)?%/);
   assert.match(html, /このシミュレーターの前提と限界/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
 });
@@ -40,6 +42,8 @@ test("keeps the simulator accessible and removes starter assets", async () => {
   assert.match(page, /role="img"/);
   assert.match(page, /aria-labelledby="be-title be-desc"/);
   assert.match(page, /aria-labelledby="ec-title ec-desc"/);
+  assert.match(page, /Math\.pow\(1 - costReductionRate \/ 100, 4\)/);
+  assert.doesNotMatch(page, /label="習熟率"/);
   assert.match(layout, /<html lang="ja">/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   await assert.rejects(access(new URL("../app/_sites-preview/SkeletonPreview.tsx", import.meta.url)));

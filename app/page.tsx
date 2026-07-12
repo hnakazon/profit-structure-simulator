@@ -10,7 +10,7 @@ type Scenario = {
   variableCost: number;
   quantity: number;
   fixedCost: number;
-  learningRate: number;
+  costReductionRate: number;
 };
 
 const scenarios: Scenario[] = [
@@ -22,7 +22,7 @@ const scenarios: Scenario[] = [
     variableCost: 400,
     quantity: 10000,
     fixedCost: 2500000,
-    learningRate: 80,
+    costReductionRate: 20,
   },
   {
     label: "値下げ",
@@ -32,7 +32,7 @@ const scenarios: Scenario[] = [
     variableCost: 400,
     quantity: 14000,
     fixedCost: 2500000,
-    learningRate: 80,
+    costReductionRate: 20,
   },
   {
     label: "高付加価値",
@@ -42,7 +42,7 @@ const scenarios: Scenario[] = [
     variableCost: 650,
     quantity: 5000,
     fixedCost: 3000000,
-    learningRate: 85,
+    costReductionRate: 15,
   },
 ];
 
@@ -193,9 +193,10 @@ function BreakEvenChart({
   );
 }
 
-function ExperienceChart({ initialCost, learningRate }: { initialCost: number; learningRate: number }) {
+function ExperienceChart({ initialCost, costReductionRate }: { initialCost: number; costReductionRate: number }) {
   const multipliers = [1, 2, 4, 8, 16];
-  const costs = multipliers.map((_, index) => initialCost * Math.pow(learningRate / 100, index));
+  const costRetentionRate = 1 - costReductionRate / 100;
+  const costs = multipliers.map((_, index) => initialCost * Math.pow(costRetentionRate, index));
   const width = 560;
   const height = 210;
   const margin = { top: 18, right: 20, bottom: 38, left: 60 };
@@ -210,7 +211,7 @@ function ExperienceChart({ initialCost, learningRate }: { initialCost: number; l
     <svg className="experience-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="ec-title ec-desc">
       <title id="ec-title">累積生産量と単位コストの経験曲線</title>
       <desc id="ec-desc">
-        累積生産量が16倍になると、単位コストは{formatYen(initialCost)}から
+        2倍ごとのコスト低下率が{costReductionRate}%のとき、累積生産量が16倍になると、単位コストは{formatYen(initialCost)}から
         {formatYen(costs.at(-1) ?? 0)}になります。
       </desc>
       {[0, 0.5, 1].map((ratio) => (
@@ -243,7 +244,7 @@ export default function Home() {
   const [variableCost, setVariableCost] = useState(400);
   const [quantity, setQuantity] = useState(10000);
   const [fixedCost, setFixedCost] = useState(2500000);
-  const [learningRate, setLearningRate] = useState(80);
+  const [costReductionRate, setCostReductionRate] = useState(20);
   const [activeScenario, setActiveScenario] = useState("標準ケース");
   const [copyState, setCopyState] = useState("結果をコピー");
 
@@ -283,7 +284,7 @@ export default function Home() {
     setVariableCost(scenario.variableCost);
     setQuantity(scenario.quantity);
     setFixedCost(scenario.fixedCost);
-    setLearningRate(scenario.learningRate);
+    setCostReductionRate(scenario.costReductionRate);
   };
 
   const copyResults = async () => {
@@ -294,7 +295,7 @@ export default function Home() {
       `営業利益 ${formatYen(metrics.operatingProfit)}`,
       `損益分岐点 ${Number.isFinite(metrics.breakEven) ? `${number.format(Math.ceil(metrics.breakEven))}個` : "算出不可"}`,
       `売上高営業利益率 ${(metrics.profitMargin * 100).toFixed(1)}%`,
-      `習熟率 ${learningRate}%`,
+      `2倍ごとのコスト低下率 ${costReductionRate}%（習熟率・コスト残存率 ${100 - costReductionRate}%）`,
       `読み取り: ${insight}`,
     ].join("\n");
 
@@ -421,14 +422,15 @@ export default function Home() {
         <div className="experience-copy">
           <p className="step-label">発展</p>
           <h2 id="experience-title">経験曲線で、将来のコストを見る</h2>
-          <p>累積生産量が2倍になるたび、単位コストが習熟率の水準まで下がると仮定する。</p>
-          <RangeField label="習熟率" value={learningRate} min={65} max={100} step={1} suffix="percent" onChange={(value) => { setLearningRate(value); setActiveScenario(""); }} />
+          <p>累積生産量が2倍になるたび、単位コストが指定した割合だけ低下すると仮定する。</p>
+          <RangeField label="2倍ごとのコスト低下率" value={costReductionRate} min={0} max={35} step={1} suffix="percent" onChange={(value) => { setCostReductionRate(value); setActiveScenario(""); }} />
+          <p className="retention-note">対応する習熟率（コスト残存率）：{100 - costReductionRate}%</p>
           <p className="experience-insight">
             累積生産量が16倍になると、単位コストは{formatYen(variableCost)}から
-            <strong>{formatYen(variableCost * Math.pow(learningRate / 100, 4))}</strong>へ。
+            <strong>{formatYen(variableCost * Math.pow(1 - costReductionRate / 100, 4))}</strong>へ。
           </p>
         </div>
-        <ExperienceChart initialCost={variableCost} learningRate={learningRate} />
+        <ExperienceChart initialCost={variableCost} costReductionRate={costReductionRate} />
       </section>
 
       <details className="assumptions">
