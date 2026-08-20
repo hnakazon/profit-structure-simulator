@@ -1,8 +1,10 @@
-# vinext-starter
+# 収益構造シミュレーター
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+経営戦略論の講義で、WTP・価格・コスト・数量を動かしながら、価値創造、利益、損益分岐点、経験曲線を学ぶためのウェブ教材です。戦略分析キャンバスも収録しています。
+
+## 公開サイト
+
+[GitHub Pagesで開く](https://hnakazon.github.io/profit-structure-simulator/)
 
 ## Prerequisites
 
@@ -16,6 +18,14 @@ npm run dev
 npm run build
 ```
 
+GitHub Pages向けの静的ビルドは次のコマンドで生成できます。
+
+```bash
+GITHUB_REPOSITORY=hnakazon/profit-structure-simulator \
+NEXT_PUBLIC_SITE_URL=https://hnakazon.github.io/profit-structure-simulator \
+npm run build:github-pages
+```
+
 This starter does not use `wrangler.jsonc`.
 
 ## Included Shape
@@ -26,6 +36,7 @@ This starter does not use `wrangler.jsonc`.
 - `db/schema.ts` starts intentionally empty
 - `examples/d1/` contains an optional D1 example surface
 - `drizzle.config.ts` supports local migration generation when needed
+- `.github/workflows/deploy-pages.yml` publishes the static export to GitHub Pages
 
 ## Workspace Auth Headers
 
