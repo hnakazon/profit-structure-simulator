@@ -390,7 +390,7 @@
 
 .evidence-number {
   color: var(--red);
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-family: var(--font-ud);
   font-size: 1.4rem;
 }
 
@@ -481,7 +481,7 @@
 
 .integration-conclusion h3 {
   margin: 7px 0;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-family: var(--font-ud);
   font-size: 1.35rem;
 }
 

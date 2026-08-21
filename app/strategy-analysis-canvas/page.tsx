@@ -295,7 +295,7 @@ export default function StrategyAnalysisCanvas() {
       return (
         <section className="canvas-workspace" aria-labelledby="target-heading">
           <div className="workspace-heading">
-            <p>第4回｜分析対象の設計</p>
+            <p>分析対象の設計</p>
             <h2 id="target-heading">分析の主語と境界を固定する</h2>
             <span>何を、何のために、誰と比べるのかを先に決める。</span>
           </div>
@@ -322,7 +322,7 @@ export default function StrategyAnalysisCanvas() {
       return (
         <section className="canvas-workspace" aria-labelledby="external-heading">
           <div className="workspace-heading">
-            <p>第5〜8回｜外部要因の分析</p>
+            <p>外部要因の分析</p>
             <h2 id="external-heading">変化と競争圧力を分けて読む</h2>
             <span>点数化せず、方向・強さ・根拠を言葉で残す。</span>
           </div>
@@ -357,7 +357,7 @@ export default function StrategyAnalysisCanvas() {
       return (
         <section className="canvas-workspace" aria-labelledby="resource-heading">
           <div className="workspace-heading">
-            <p>第12回｜経営資源の分析</p>
+            <p>経営資源の分析</p>
             <h2 id="resource-heading">強みを名詞で終わらせず、VRIOで診断する</h2>
             <span>資源があることと、競争優位として機能することを分ける。</span>
           </div>
@@ -389,7 +389,7 @@ export default function StrategyAnalysisCanvas() {
       return (
         <section className="canvas-workspace" aria-labelledby="revenue-heading">
           <div className="workspace-heading">
-            <p>第13回｜収益構造の分析</p>
+            <p>収益構造の分析</p>
             <h2 id="revenue-heading">価値を、支払いと利益へ橋渡しする</h2>
             <span>売上規模だけでなく、誰が・何に・いつ・何回支払うかを見る。</span>
           </div>
@@ -412,7 +412,7 @@ export default function StrategyAnalysisCanvas() {
       return (
         <section className="canvas-workspace" aria-labelledby="evidence-heading">
           <div className="workspace-heading">
-            <p>全回共通｜分析の作法</p>
+            <p>分析の作法</p>
             <h2 id="evidence-heading">主張と根拠資料を結びつける</h2>
             <span>資料を集めるだけでなく、どの主張を支えるかまで記録する。</span>
           </div>
@@ -440,7 +440,7 @@ export default function StrategyAnalysisCanvas() {
     return (
       <section className="canvas-workspace integration-workspace" aria-labelledby="integration-heading">
         <div className="workspace-heading">
-          <p>第13〜14回｜統合と総括</p>
+          <p>統合と総括</p>
           <h2 id="integration-heading">外部環境から利益まで、因果でつなぐ</h2>
           <span>各箱の文章がつながらない場合は、分析単位か根拠を見直す。</span>
         </div>
