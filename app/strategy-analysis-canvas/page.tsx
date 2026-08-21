@@ -487,7 +487,6 @@ export default function StrategyAnalysisCanvas() {
       <header className="canvas-hero">
         <div>
           <Link href="/">← 収益構造シミュレーター</Link>
-          <p>経営戦略論｜第4〜13回</p>
           <h1>戦略分析キャンバス</h1>
           <span>一つの企業・事業を、根拠とともに最後まで追いかける。</span>
         </div>

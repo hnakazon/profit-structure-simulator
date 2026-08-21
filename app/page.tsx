@@ -314,7 +314,6 @@ export default function Home() {
     <main>
       <header className="hero">
         <div>
-          <p className="eyebrow">経営戦略論・第13回</p>
           <h1>収益構造シミュレーター</h1>
           <p className="lead">WTP・価格・コスト・数量を動かして、価値が利益に変わる条件を確かめる。</p>
         </div>
